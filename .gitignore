@@ -1,0 +1,14 @@
+# Created by venv; see https://docs.python.org/3/library/venv.html
+# vitual environment
+.venv/
+
+# Python cache
+__pycache__/
+
+# Streamlit local secrets
+.streamlit/secrets.toml
+
+# Local data files
+*.csv
+*.xlsx
+*.db
