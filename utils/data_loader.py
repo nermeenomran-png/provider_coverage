@@ -17,3 +17,11 @@ def load_providers():
 @st.cache_data
 def load_census():
     return load_sheet(census_sheet_id)
+
+#providers = load_providers()
+
+#print("Sheet names:", list(providers.keys()))
+
+#for sheet_name, df in providers.items():
+#    print(f"\n=== {sheet_name} ===")
+#    print(df.head())

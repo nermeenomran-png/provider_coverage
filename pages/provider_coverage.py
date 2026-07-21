@@ -18,32 +18,32 @@ password = st.sidebar.text_input(
 heatmap_df = pd.DataFrame()
 selected_sources = []
 
-if password == st.secrets["app_password"]:
+#if password == st.secrets["app_password"]:
 
-    census = load_census()
+census = load_census()
 
-    selected = st.multiselect(
+selected = st.multiselect(
         "Heatmap Layers",
         sorted(census.keys())
     )
 
-    if selected:
-        heatmap_df = pd.concat(
-            [census[s] for s in selected],
-            ignore_index=True
+if selected:
+    heatmap_df = pd.concat(
+        [census[s] for s in selected],
+        ignore_index=True
+    )
+
+    source_column = next((col for col in ["Source", "source"] if col in heatmap_df.columns), None)
+    if source_column:
+        source_options = sorted({str(value) for value in heatmap_df[source_column].dropna().astype(str).tolist()})
+        selected_sources = st.multiselect(
+            "Filter by Source",
+            source_options,
+            default=source_options
         )
 
-        source_column = next((col for col in ["Source", "source"] if col in heatmap_df.columns), None)
-        if source_column:
-            source_options = sorted({str(value) for value in heatmap_df[source_column].dropna().astype(str).tolist()})
-            selected_sources = st.multiselect(
-                "Filter by Source",
-                source_options,
-                default=source_options
-            )
-
-            if selected_sources:
-                heatmap_df = heatmap_df[heatmap_df[source_column].astype(str).isin(selected_sources)]
+        if selected_sources:
+            heatmap_df = heatmap_df[heatmap_df[source_column].astype(str).isin(selected_sources)]
 
 
 # Initialize the map builder and render the figure
